@@ -1,0 +1,40 @@
+project_name: "PulseBoard"
+subtitle: "Tableau de bord KPI & Santé — Piloté par Claude Code × BMAD"
+environment: "Production · GitHub Pages"
+
+kpis:
+  - id: uptime
+    name: "Disponibilité plateforme"
+    value: 99.95
+    unit: "%"
+    target: "≥ 99.9%"
+    trend: "+0.03%"
+    status: "ok"
+    description: "Disponibilité mesurée sur les 30 derniers jours glissants."
+
+  - id: deployments
+    name: "Déploiements / semaine"
+    value: 14
+    unit: "releases"
+    target: "≥ 10 / sem."
+    trend: "+4 vs S-1"
+    status: "ok"
+    description: "Nombre de déploiements automatisés validés par la CI."
+
+  - id: mttr
+    name: "Temps moyen de résolution"
+    value: 42
+    unit: "min"
+    target: "< 30 min"
+    trend: "+12 min"
+    status: "warning"
+    description: "Durée médiane de rétablissement suite à un incident mineur."
+
+  - id: critical_bugs
+    name: "Bugs critiques ouverts"
+    value: 0
+    unit: "tickets"
+    target: "0"
+    trend: "Stable"
+    status: "ok"
+    description: "Anomalies bloquantes ouvertes en production."

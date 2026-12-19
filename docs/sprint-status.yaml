@@ -1,0 +1,19 @@
+# BMAD Sprint Status — PulseBoard
+# Cycle de vie : backlog -> ready-for-dev -> in-progress -> review -> done
+
+project: PulseBoard
+bmad_version: "7.2.1"
+active_sprint: "Sprint 1 — Claude Code Cloud Demo"
+
+stories:
+  - id: STORY-001
+    slug: mvp
+    file: docs/stories/story-001-mvp.md
+    issue: "Initial"
+    status: done
+    gates:
+      pm: pass
+      architect: pass
+      dev: pass
+      qa_review: pass
+    delivered_by: "Bootstrap BMAD"
