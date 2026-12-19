@@ -68,5 +68,6 @@ class DashboardViewModel:
     overall_label: str
     kpis: tuple[KpiMetric, ...]
     summary: StatusSummary
+    health_score: int
     delivered_stories: tuple[BmadStory, ...]
     generated_at_utc: str

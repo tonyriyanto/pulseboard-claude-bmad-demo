@@ -12,7 +12,7 @@
 | :--- | :--- |
 | `models.py` | Dataclasses immuables (`KpiMetric`, `BoardData`, `BmadStory`, `DashboardViewModel`). |
 | `loader.py` | Lecture et validation de `data/metrics.yaml` + extraction des stories BMAD (`docs/stories/*.md`) avec parsing du frontmatter YAML. |
-| `evaluator.py` | Calcul des indicateurs dérivés : statut global (`operational` / `degraded` / `outage`), comptage par statut, et assemblage du `DashboardViewModel`. |
+| `evaluator.py` | Calcul des indicateurs dérivés : statut global (`operational` / `degraded` / `outage`), comptage par statut, score de santé global (`compute_health_score` : ok=100, warning=50, critical=0, moyenne arrondie au supérieur pour les demis, 100 sans KPI), et assemblage du `DashboardViewModel`. |
 | `renderer.py` | Rendu du template Jinja2 `templates/index.html.j2` vers `dist/index.html`. |
 | `cli.py` & `__main__.py` | Commande CLI `python -m pulseboard build` acceptant `--data`, `--stories`, `--templates`, `--output`. |
 

@@ -2,7 +2,12 @@
 
 from datetime import datetime, timezone
 
-from pulseboard.evaluator import build_view_model, compute_overall_status, summarize_kpis
+from pulseboard.evaluator import (
+    build_view_model,
+    compute_health_score,
+    compute_overall_status,
+    summarize_kpis,
+)
 from pulseboard.models import BmadStory, BoardData, KpiMetric
 
 
@@ -60,3 +65,24 @@ def test_build_view_model_formats_timestamp_and_label() -> None:
     assert vm.overall_label == "Dégradé"
     assert vm.generated_at_utc == "2026-12-19 15:00 UTC"
     assert len(vm.delivered_stories) == 1
+
+
+def _kpis(*statuses: str) -> tuple[KpiMetric, ...]:
+    return tuple(_kpi(st, i) for i, st in enumerate(statuses, start=1))
+
+
+def test_compute_health_score_rules() -> None:
+    assert compute_health_score(()) == 100  # AC2
+    assert compute_health_score(_kpis("ok", "ok")) == 100
+    assert compute_health_score(_kpis("warning")) == 50
+    assert compute_health_score(_kpis("critical")) == 0
+    assert compute_health_score(_kpis("ok", "ok", "warning")) == 83  # 83.33 -> 83
+    assert compute_health_score(_kpis("ok", "warning", "critical")) == 50
+    # 300/8 = 37.5 -> 38 (demi arrondi au supérieur)
+    assert compute_health_score(_kpis(*["ok"] * 3, *["critical"] * 5)) == 38
+
+
+def test_view_model_exposes_health_score() -> None:
+    board = BoardData("P", "s", "e", kpis=_kpis(*["ok"] * 6, *["warning"] * 2))
+    vm = build_view_model(board, (), datetime(2026, 1, 1, tzinfo=timezone.utc))
+    assert vm.health_score == 88  # 700/8 = 87.5 -> 88

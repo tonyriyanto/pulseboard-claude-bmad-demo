@@ -30,6 +30,17 @@ def compute_overall_status(kpis: tuple[KpiMetric, ...]) -> OverallStatus:
     return "operational"
 
 
+KPI_POINTS: dict[str, int] = {"ok": 100, "warning": 50, "critical": 0}
+
+
+def compute_health_score(kpis: tuple[KpiMetric, ...]) -> int:
+    """Return the global health score (0-100): mean KPI points, halves rounded up."""
+    if not kpis:
+        return 100
+    total = sum(KPI_POINTS[k.status] for k in kpis)
+    return (2 * total + len(kpis)) // (2 * len(kpis))
+
+
 def summarize_kpis(kpis: tuple[KpiMetric, ...]) -> StatusSummary:
     """Count KPIs per status bucket."""
     ok_count = sum(1 for k in kpis if k.status == "ok")
@@ -59,6 +70,7 @@ def build_view_model(
         overall_label=OVERALL_STATUS_LABELS[overall],
         kpis=board.kpis,
         summary=summarize_kpis(board.kpis),
+        health_score=compute_health_score(board.kpis),
         delivered_stories=delivered_stories,
         generated_at_utc=timestamp.strftime("%Y-%m-%d %H:%M UTC"),
     )
