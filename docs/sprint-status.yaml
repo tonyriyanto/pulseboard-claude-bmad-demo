@@ -17,3 +17,15 @@ stories:
       dev: pass
       qa_review: pass
     delivered_by: "Bootstrap BMAD"
+
+  - id: STORY-002
+    slug: health-score
+    file: docs/stories/story-002-health-score.md
+    issue: "#1"
+    status: done
+    gates:
+      pm: pass
+      architect: pass
+      dev: pass
+      qa_review: pass
+    delivered_by: "Claude Code Cloud × BMAD v7.2.1"

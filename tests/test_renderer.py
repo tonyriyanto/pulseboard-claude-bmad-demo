@@ -77,3 +77,16 @@ def test_cli_build_creates_index_html(tmp_path: Path) -> None:
     content = index_file.read_text(encoding="utf-8")
     assert "PulseBoard" in content
     assert "STORY-001" in content
+
+
+def test_render_shows_health_score_without_cdn() -> None:
+    kpis = tuple(
+        KpiMetric(id=f"k{i}", name=f"K{i}", value=i, unit="u", status=st)  # type: ignore[arg-type]
+        for i, st in enumerate(["ok"] * 6 + ["warning"] * 2)
+    )
+    board = BoardData(project_name="P", subtitle="s", environment="CI", kpis=kpis)
+    vm = build_view_model(board, (), datetime(2026, 1, 1, tzinfo=timezone.utc))
+    html = render_dashboard_html(vm, TEMPLATES_DIR)
+    assert "88/100" in html
+    assert 'data-testid="health-score"' in html
+    assert "http://" not in html and "https://" not in html

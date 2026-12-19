@@ -105,6 +105,12 @@
       border-radius: 999px;
     }
 
+    .health-score {
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 1px solid currentColor;
+    }
+
     .status-dot {
       width: 10px;
       height: 10px;
@@ -343,6 +349,7 @@
         <div class="status-badge status-{{ board.overall_status }}" data-testid="overall-status">
           <span class="status-dot"></span>
           <span>Statut global : {{ board.overall_label }}</span>
+          <span class="health-score" data-testid="health-score">{{ board.health_score }}/100</span>
         </div>
         <span class="timestamp">Dernière génération : {{ board.generated_at_utc }}</span>
       </div>
