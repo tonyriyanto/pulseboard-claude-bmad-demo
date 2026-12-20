@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; script-src 'sha256-36AKUC+aIgZFq/hpzwGHzzlm1NhUo6IRTFyWPHQenwQ='"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PulseBoard — Démo Claude Code Routines × BMAD-METHOD v7.2.1 × GitHub</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap"><style>
+:where(*){margin:0;padding:0;box-sizing:border-box}
+body{background:#3a3f47;font-family:Arial,sans-serif;padding:16px}
+body>h1.doc{color:#fff;font:600 20px/1.4 Arial,sans-serif;margin:0 auto 16px;max-width:1920px}
+.sld-wrap{margin:0 auto 20px;max-width:1920px}
+.sld-frame{overflow:hidden;margin:0 auto;background:#fff}
+.sld-stage{width:1920px;height:1080px;transform-origin:0 0;counter-reset:page var(--n)}
+.sld-stage>section{width:1920px;height:1080px;position:relative;overflow:hidden}
+details.notes{color:#e8ebf0;font:14px/1.5 Arial,sans-serif;margin:6px auto 0;max-width:1200px}
+x-shape{display:inline-block;flex:none}
+x-shape[kind=arrow-right]{clip-path:polygon(0 30%,55% 30%,55% 0,100% 50%,55% 100%,55% 70%,0 70%)}
+x-shape[kind=arrow-down]{clip-path:polygon(30% 0,70% 0,70% 55%,100% 55%,50% 100%,0 55%,30% 55%)}
+x-shape[kind=arrow-left]{clip-path:polygon(100% 30%,45% 30%,45% 0,0 50%,45% 100%,45% 70%,100% 70%)}
+x-shape[kind=arrow-up]{clip-path:polygon(30% 100%,70% 100%,70% 45%,100% 45%,50% 0,0 45%,30% 45%)}
+x-shape[kind=ellipse]{border-radius:50%}
+:where(x-connector){display:inline-block;border:0 solid;border-width:3px;width:64px;height:0;color:#14213D}
+x-icon{display:inline-block}
+x-icon svg{width:100%;height:100%;display:block}
+@media print{body{background:#fff;padding:0}details.notes{display:none}.sld-wrap{break-after:page;margin:0}}
+</style><style>section { box-sizing:border-box; padding:108px 128px; background:#F7F5F0; color:#14213D; font-family:'Inter', Arial, sans-serif; font-size:28px; display:flex; flex-direction:column; }
+section.dark { background:#14213D; color:#F7F5F0; }
+section.cover { justify-content:center; padding:128px; }
+
+.eyebrow { font-size:24px; font-weight:600; letter-spacing:3px; color:#B4531A; }
+.dark .eyebrow { color:#F2A65A; }
+h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:84px; font-weight:700; line-height:1.06; margin-top:24px; }
+h2 { font-family:'Space Grotesk', Arial, sans-serif; font-size:54px; font-weight:700; line-height:1.1; margin-top:12px; }
+h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.15; }
+.lead { font-size:30px; line-height:1.35; color:#4A5568; margin-top:18px; }
+.dark .lead { color:#C9D3E3; }
+.lead-s { font-size:24px; line-height:1.35; color:#4A5568; }
+.body { font-size:23px; line-height:1.35; color:#4A5568; }
+.note { font-size:23px; line-height:1.35; color:#4A5568; margin-top:24px; }
+.mono { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.9em; background:#E9E5DC; color:#14213D; padding:2px 8px; border-radius:6px; }
+.dark .mono { background:rgba(255,255,255,0.12); color:#F2A65A; }
+.gate .mono { background:rgba(255,255,255,0.14); color:#F2A65A; }
+
+/* cover */
+.cover-row { display:flex; flex-direction:row; align-items:center; gap:88px; }
+.cover-text { flex:1; display:flex; flex-direction:column; }
+.cover-num { display:flex; flex-direction:column; align-items:flex-start; width:440px; border-left:4px solid rgba(242,166,90,0.45); padding-left:48px; }
+.big-kpi { font-family:'Space Grotesk', Arial, sans-serif; font-size:196px; font-weight:700; line-height:1; color:#F2A65A; letter-spacing:-0.03em; }
+.big-kpi-label { font-size:30px; line-height:1.45; color:#C9D3E3; margin-top:18px; }
+.cover-pills { display:flex; flex-direction:row; flex-wrap:wrap; gap:14px; margin-top:40px; }
+.cover-pill { font-size:22px; font-weight:600; background:rgba(242,166,90,0.14); color:#F2A65A; border:2px solid rgba(242,166,90,0.45); padding:8px 20px; border-radius:999px; }
+
+/* concepts (sandbox & tokens) */
+.concepts { display:flex; flex-direction:row; align-items:stretch; gap:56px; margin-top:40px; flex:1; }
+.nest-output { width:870px; box-sizing:border-box; border:3px dashed #8A93A3; border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:16px; justify-content:center; }
+.nest-deliv { background:#FFFDF8; border:4px solid #14213D; border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:16px; }
+.nest-artif { background:#DCE8F0; border-radius:12px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.nest-bb { background:#F8E0CC; border-radius:12px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.nest-label { font-size:22px; font-weight:700; letter-spacing:1px; color:#14213D; }
+.chips { display:flex; flex-direction:row; flex-wrap:wrap; gap:12px; }
+.chip { font-size:21px; font-weight:600; background:#FFFDF8; color:#14213D; padding:7px 18px; border-radius:24px; border:2px solid #14213D; }
+.tpl-tag { font-size:22px; font-weight:700; background:#14213D; color:#F2A65A; padding:10px 20px; border-radius:10px; align-self:flex-start; }
+.defs { flex:1; display:flex; flex-direction:column; gap:24px; justify-content:center; }
+.def { display:flex; flex-direction:column; gap:6px; border-left:6px solid #2A6F97; padding-left:24px; }
+.def-key { border-left-color:#B4531A; background:#FFFDF8; padding:16px 20px 16px 24px; border-radius:0 12px 12px 0; }
+
+/* comparison & demo tables */
+.vf { width:100%; border-collapse:separate; border-spacing:0 8px; margin-top:28px; font-size:23px; color:#14213D; font-family:'Inter', Arial, sans-serif; }
+.vf th { font-family:'Space Grotesk', Arial, sans-serif; font-size:25px; font-weight:700; text-align:left; padding:14px 20px; background:#E3DED3; color:#14213D; }
+.vf th:first-child { border-radius:10px 0 0 10px; }
+.vf th:last-child { border-radius:0 10px 10px 0; }
+.vf th.hl { background:#14213D; color:#F2A65A; }
+.vf td { padding:16px 20px; background:#FFFDF8; vertical-align:top; line-height:1.35; border-top:1px solid #E3DED3; border-bottom:1px solid #E3DED3; }
+.vf td:first-child { font-weight:700; color:#14213D; border-left:1px solid #E3DED3; border-radius:10px 0 0 10px; }
+.vf td:last-child { border-right:1px solid #E3DED3; border-radius:0 10px 10px 0; }
+.vf td.hl { background:#F8E0CC; color:#14213D; font-weight:600; border-color:#E8BE9A; }
+
+/* cards & gate banner */
+.cards { display:flex; flex-direction:row; gap:24px; margin-top:36px; flex:1; }
+.card { flex:1; background:#FFFDF8; border-top:8px solid #2A6F97; border-radius:6px; padding:26px 24px 22px; display:flex; flex-direction:column; gap:14px; }
+.card.accent { border-top-color:#B4531A; }
+.card.navy { border-top-color:#14213D; }
+.card.violet { border-top-color:#6B4C9A; }
+.card-num { font-family:'Space Grotesk', Arial, sans-serif; font-size:52px; font-weight:700; line-height:1; color:#2A6F97; }
+.card.accent .card-num { color:#B4531A; }
+.card.navy .card-num { color:#14213D; }
+.card.violet .card-num { color:#6B4C9A; }
+.card-q { font-size:23px; line-height:1.35; color:#4A5568; }
+.card-by { font-size:22px; line-height:1.3; color:#14213D; border-top:2px solid #E3DED3; padding-top:14px; }
+.spacer { flex:1; }
+
+.gate { display:flex; flex-direction:row; align-items:center; gap:24px; background:#14213D; border-radius:12px; padding:22px 32px; margin-top:28px; }
+.gate-tag { font-size:22px; font-weight:700; letter-spacing:2px; background:#F2A65A; color:#14213D; padding:8px 18px; border-radius:8px; white-space:nowrap; }
+.gate-text { font-size:25px; line-height:1.35; color:#F7F5F0; flex:1; }
+
+/* families (5 repo pillars) */
+.fam-row { display:flex; flex-direction:row; gap:22px; margin-top:36px; flex:1; }
+.fam { flex:1; background:#FFFDF8; border-top:10px solid #2A6F97; border-radius:6px; padding:26px 22px; display:flex; flex-direction:column; gap:14px; }
+.fam-2 { border-top-color:#B4531A; }
+.fam-3 { border-top-color:#14213D; }
+.fam-4 { border-top-color:#6B4C9A; }
+.fam-5 { border-top-color:#8A93A3; }
+.fam-ph { font-size:21px; font-weight:600; color:#4A5568; }
+.fam-item { font-size:22px; line-height:1.35; color:#14213D; }
+.fam-n { color:#B4531A; font-weight:700; }
+
+/* flow (6-step loop) */
+.flow { display:flex; flex-direction:row; align-items:stretch; gap:14px; margin-top:38px; flex:1; }
+.step { flex:1; background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:18px 16px; display:flex; flex-direction:column; gap:12px; }
+.step-f { background:#14213D; }
+.step-hi { border-color:#B4531A; background:#FFF8F1; }
+.step-ph { font-family:'Space Grotesk', Arial, sans-serif; font-size:62px; font-weight:700; line-height:1; color:#2A6F97; }
+.step-hi .step-ph { color:#B4531A; }
+.step-ph-inv { font-family:'Space Grotesk', Arial, sans-serif; font-size:62px; font-weight:700; line-height:1; color:#F2A65A; }
+.step-name { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; color:#14213D; }
+.step-name-inv { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; color:#F7F5F0; }
+.step-body-inv { font-size:22px; line-height:1.35; color:#C9D3E3; }
+.arrow { width:34px; height:18px; align-self:center; background:#14213D; flex-shrink:0; }
+.pill { font-size:20px; font-weight:700; line-height:1.25; padding:9px 12px; border-radius:10px; text-align:center; }
+.pill-v { background:#F8E0CC; color:#7A3510; }
+.pill-d { background:#DCE8F0; color:#1D4E6B; }
+.pill-b { background:#F2A65A; color:#14213D; }
+
+/* gates (BMAD 4 personas) */
+.rail { display:flex; flex-direction:row; gap:12px; margin-top:32px; }
+.rail-sub { display:flex; flex-direction:row; gap:12px; margin-top:8px; }
+.rail-g { flex:1; font-family:'Space Grotesk', Arial, sans-serif; font-size:25px; font-weight:700; text-align:center; background:#F2A65A; color:#14213D; padding:12px 8px; border-radius:8px; }
+.rail-h { flex:1; font-family:'Space Grotesk', Arial, sans-serif; font-size:25px; font-weight:700; text-align:center; background:#14213D; color:#F7F5F0; padding:12px 8px; border-radius:8px; }
+.rail-l { flex:1; font-size:21px; font-weight:700; text-align:center; color:#B4531A; }
+.rail-l-h { flex:1; font-size:21px; font-weight:700; text-align:center; color:#1D4E6B; }
+.gcards { display:flex; flex-direction:row; gap:18px; margin-top:24px; flex:1; }
+.gcard { flex:1; background:#FFFDF8; border-top:8px solid #F2A65A; border-radius:6px; padding:22px 20px; display:flex; flex-direction:column; gap:10px; }
+.gcard-h { flex:1; background:#FFFDF8; border-top:8px solid #2A6F97; border-radius:6px; padding:22px 20px; display:flex; flex-direction:column; gap:10px; }
+.gcard-k { font-size:20px; font-weight:700; letter-spacing:1px; color:#B4531A; }
+.gcard-k-h { font-size:20px; font-weight:700; letter-spacing:1px; color:#1D4E6B; }
+
+/* 2-column setup grid */
+.two-col { display:grid; grid-template-columns:1fr 72px 1fr; align-items:stretch; margin-top:32px; flex:1; }
+.col-panel { background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:28px 30px; display:flex; flex-direction:column; gap:16px; }
+.col-panel.cloud { border-color:#B4531A; background:#FFF9F3; }
+.panel-badge { font-size:20px; font-weight:700; letter-spacing:1.5px; padding:6px 14px; border-radius:8px; align-self:flex-start; }
+.badge-gh { background:#DCE8F0; color:#1D4E6B; }
+.badge-cc { background:#F8E0CC; color:#7A3510; }
+.chk-list { list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:4px; }
+.chk-list li { font-size:22px; line-height:1.35; color:#14213D; padding-left:28px; position:relative; }
+.chk-list li::before { content:"✓"; position:absolute; left:0; font-weight:700; color:#2A6F97; }
+.col-panel.cloud .chk-list li::before { content:"→"; color:#B4531A; }
+.ef-arrow { width:44px; height:22px; align-self:center; justify-self:center; background:#14213D; }
+
+/* takeaways */
+.tk { display:flex; flex-direction:column; gap:24px; margin-top:36px; }
+.tk-row { display:flex; flex-direction:row; gap:32px; align-items:flex-start; }
+.tk-n { font-family:'Space Grotesk', Arial, sans-serif; font-size:54px; font-weight:700; line-height:1; color:#F2A65A; width:60px; flex-shrink:0; }
+.tk-text { display:flex; flex-direction:column; gap:4px; flex:1; }
+.tk-h { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight:700; color:#F7F5F0; }
+.tk-b { font-size:25px; line-height:1.35; color:#C9D3E3; }
+
+/* slide page number */
+.pg { position:absolute; right:56px; bottom:36px; font-family:'Space Grotesk', Arial, sans-serif; font-size:20px; font-weight:600; color:#8A93A3; }
+.dark .pg { color:rgba(201,211,227,0.55); }
+</style></head><body><h1 class="doc">PulseBoard — Démo Claude Code Routines × BMAD-METHOD v7.2.1 × GitHub</h1>
+
+<!-- SLIDE 1 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:1"><section id="cover" class="dark cover">
+<div class="cover-row"><div class="cover-text"><p class="eyebrow">CLAUDE CODE ROUTINES · BMAD-METHOD V7.2.1 · GITHUB</p><h1>Développement autonome en session cloud Claude Code</h1><p class="lead">Un projet Python (<b>PulseBoard</b>) piloté par <b>BMAD-METHOD</b> : un label posé sur une Issue GitHub démarre une <b>routine Claude Code</b> qui livre une Pull Request testée, avec l'usage décompté de <b>votre abonnement Claude</b>.</p><div class="cover-pills"><span class="cover-pill">Session cloud isolée</span><span class="cover-pill">Usage de l'abonnement Claude</span><span class="cover-pill">Événement GitHub issues.labeled</span><span class="cover-pill">26 skills BMAD v7.2.1</span></div></div><div class="cover-num"><p class="big-kpi">0</p><p class="big-kpi-label">clé API à gérer<br>serveur à opérer<br>PC local à laisser allumé</p></div></div>
+<span class="pg">01 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ouverture (30 s) : une demande métier posée dans une Issue GitHub déclenche spécification, architecture, code Python, tests, revue et Pull Request, dans le cloud Anthropic. Les routines sont en <i>research preview</i> : le dire dès le début.</p></details></div>
+
+<!-- SLIDE 2 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:2"><section id="sandbox-tokens">
+<p class="eyebrow">EXÉCUTION CLOUD MANAGÉE · ROUTINES CLAUDE CODE</p>
+<h2>Tout tourne en session cloud, sur votre abonnement</h2>
+<div class="concepts">
+<div class="nest-output"><p class="nest-label">ABONNEMENT CLAUDE · Pro · Max · Team · Enterprise</p>
+<div class="nest-deliv"><p class="tpl-tag">USAGE DÉCOMPTÉ DE L'ABONNEMENT · PAS DE CLÉ API</p>
+<div class="nest-artif"><p class="nest-label">SESSION CLOUD · gérée par Anthropic, isolée &amp; éphémère</p><div class="chips"><p class="chip">Clone Git neuf</p><p class="chip">Contexte vierge</p><p class="chip">Python + pytest + ruff</p></div></div>
+<div class="nest-bb"><p class="nest-label">ROUTINE × CLAUDE GITHUB APP</p><div class="chips"><p class="chip">Lecture Issues</p><p class="chip">Push branche feat/</p><p class="chip">Ouverture PR</p></div></div>
+</div></div>
+<div class="defs">
+<div class="def def-key"><h3>Usage inclus dans l'abonnement</h3><p class="lead-s">Chaque run consomme le quota de votre abonnement Claude : <b>aucune clé <span class="mono">ANTHROPIC_API_KEY</span></b> à stocker dans GitHub.</p></div>
+<div class="def"><h3>Aucun serveur à opérer</h3><p class="lead-s">Anthropic provisionne une VM Linux à chaque déclenchement : ni runner self-hosted, ni conteneur à maintenir.</p></div>
+<div class="def"><h3>Déclenché par événement</h3><p class="lead-s">Pas de cron : la routine démarre quand le label <span class="mono">claude-ready</span> est posé. Backlog vide, rien ne tourne.</p></div>
+</div></div>
+<span class="pg">02 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Point clé : pas de facture API séparée ni de secret à gérer. Contrepartie à citer : les événements GitHub ont des plafonds horaires, et au-delà ils sont perdus (utiliser Run now).</p></details></div>
+
+<!-- SLIDE 3 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:3"><section id="comparison">
+<p class="eyebrow">POURQUOI CE CHOIX D'ARCHITECTURE</p>
+<h2>Local vs CI + API externe vs Routine Claude Code</h2>
+<table class="vf"><tr><th style="width:20%">Critère</th><th style="width:25%">Session locale (CLI / IDE)</th><th style="width:26%">CI + API LLM</th><th class="hl" style="width:29%">Routine cloud (Démo)</th></tr><tr><td>Facturation</td><td>Abonnement</td><td>Clé API au token</td><td class="hl">Abonnement Claude</td></tr><tr><td>Infrastructure</td><td>Poste allumé requis</td><td>Workflows orchestrateurs à maintenir</td><td class="hl">VM cloud gérée par Anthropic</td></tr><tr><td>Déclenchement</td><td>Manuel</td><td>Événements Actions à scripter</td><td class="hl">Événement GitHub natif, filtrable par label</td></tr><tr><td>Secrets</td><td>Accès au poste</td><td>Clé API + jeton GitHub à renouveler</td><td class="hl">Claude GitHub App, aucune clé à stocker</td></tr><tr><td>Méthode &amp; contexte</td><td>Historique de chat</td><td>Prompt à maintenir dans la CI</td><td class="hl">Prompt de routine + skills BMAD dans Git</td></tr></table>
+<div class="gate"><p class="gate-tag">AVANTAGE CLÉ</p><p class="gate-text"><b>Pas de clé API</b>, <b>pas d'infra</b> et une <b>livraison par Pull Request</b> : l'humain garde le bouton Merge.</p></div><span class="pg">03 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Répond aux questions FinOps et sécurité. Le quota reste celui de l'abonnement : il n'est pas illimité.</p></details></div>
+
+<!-- SLIDE 4 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:4"><section id="pulseboard">
+<p class="eyebrow">LE PROJET DÉMO · PYTHON SIMPLE &amp; VISUEL</p>
+<h2>PulseBoard : un tableau de bord KPI auto-évolutif</h2>
+<p class="lead">Un générateur statique Python minimaliste (<span class="mono">Jinja2</span> + <span class="mono">PyYAML</span>) qui compile <span class="mono">dist/index.html</span> et le publie sur GitHub Pages.</p>
+<div class="cards">
+<div class="card "><p class="card-num">01</p><h3>Données YAML</h3><p class="card-q">Les indicateurs (disponibilité, déploiements, MTTR, bugs) vivent dans <span class="mono">data/metrics.yaml</span>.</p><div class="spacer"></div><p class="card-by"><b>Zéro base de données</b></p></div>
+<div class="card accent"><p class="card-num">02</p><h3>Moteur Python</h3><p class="card-q"><span class="mono">models</span>, <span class="mono">loader</span>, <span class="mono">evaluator</span>, <span class="mono">renderer</span> et la CLI <span class="mono">python -m pulseboard build</span>.</p><div class="spacer"></div><p class="card-by"><b>Python 3.11+</b> · testé par <span class="mono">pytest</span></p></div>
+<div class="card navy"><p class="card-num">03</p><h3>Hébergement gratuit</h3><p class="card-q">HTML autonome (zéro CDN) déployé sur <b>GitHub Pages</b> par <span class="mono">pages.yml</span>.</p><div class="spacer"></div><p class="card-by"><b>Preuve visuelle</b> après merge</p></div>
+<div class="card violet"><p class="card-num">04</p><h3>Traçabilité BMAD</h3><p class="card-q">Le dashboard lit <span class="mono">docs/stories/*.md</span> et affiche <i>« Livré par Claude × BMAD »</i>.</p><div class="spacer"></div><p class="card-by"><b>Historique vivant</b></p></div>
+</div>
+<div class="gate"><p class="gate-tag">LIVE DEMO</p><p class="gate-text">Site : <b>tonyriyanto.github.io/pulseboard-claude-bmad-demo/</b><br>Code : <b>github.com/tonyriyanto/pulseboard-claude-bmad-demo</b></p></div><span class="pg">04 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Projet compréhensible par des décideurs comme des développeurs : ni serveur ni base de données, on rafraîchit la page GitHub Pages.</p></details></div>
+
+<!-- SLIDE 5 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:5"><section id="repo-arch">
+<p class="eyebrow">ARCHITECTURE DU DÉPÔT · SOURCE DE VÉRITÉ UNIQUE</p>
+<h2>Cinq piliers versionnés dans Git, lus par Claude Code</h2>
+<div class="fam-row">
+<div class="fam"><h3>BMAD v7.2.1</h3><p class="fam-ph">.claude/ &amp; _bmad/</p><p class="fam-item"><b class="fam-n">26</b> skills Claude Code</p><p class="fam-item"><b class="fam-n">PM/PO</b> <span class="mono">bmad-agent-pm</span></p><p class="fam-item"><b class="fam-n">Archi</b> <span class="mono">bmad-agent-architect</span></p><p class="fam-item"><b class="fam-n">Dev</b> <span class="mono">bmad-build-auto</span></p><p class="fam-item"><b class="fam-n">QA</b> <span class="mono">bmad-code-review</span></p><p class="fam-item"><b class="fam-n">Règles</b> <span class="mono">CLAUDE.md</span></p></div>
+<div class="fam fam-2"><h3>Artefacts</h3><p class="fam-ph">docs/</p><p class="fam-item"><b class="fam-n">PRD</b> <span class="mono">prd.md</span></p><p class="fam-item"><b class="fam-n">Archi</b> <span class="mono">architecture.md</span></p><p class="fam-item"><b class="fam-n">Sprint</b> <span class="mono">sprint-status.yaml</span></p><p class="fam-item"><b class="fam-n">Stories</b> <span class="mono">stories/story-NNN.md</span></p></div>
+<div class="fam fam-3"><h3>Code Python</h3><p class="fam-ph">src/ · templates/ · data/</p><p class="fam-item"><b class="fam-n">Modèles</b> <span class="mono">models.py</span></p><p class="fam-item"><b class="fam-n">YAML</b> <span class="mono">loader.py</span></p><p class="fam-item"><b class="fam-n">Métier</b> <span class="mono">evaluator.py</span></p><p class="fam-item"><b class="fam-n">Rendu</b> <span class="mono">renderer.py</span></p><p class="fam-item"><b class="fam-n">CLI</b> <span class="mono">cli.py</span></p></div>
+<div class="fam fam-4"><h3>Qualité</h3><p class="fam-ph">tests/ &amp; pyproject.toml</p><p class="fam-item"><b class="fam-n">Tests</b> <span class="mono">test_loader.py</span></p><p class="fam-item"><b class="fam-n">Métier</b> <span class="mono">test_evaluator.py</span></p><p class="fam-item"><b class="fam-n">HTML</b> <span class="mono">test_renderer.py</span></p><p class="fam-item"><b class="fam-n">Lint</b> <span class="mono">ruff check .</span></p></div>
+<div class="fam fam-5"><h3>GitHub CI/CD</h3><p class="fam-ph">.github/</p><p class="fam-item"><b class="fam-n">CI</b> <span class="mono">ci.yml</span></p><p class="fam-item"><b class="fam-n">CD</b> <span class="mono">pages.yml</span></p><p class="fam-item"><b class="fam-n">Issue</b> <span class="mono">claude-story.md</span></p><p class="fam-item"><b class="fam-n">Règle</b> ruleset <span class="mono">protect-main</span></p></div>
+</div>
+<p class="note"><b>Aucune installation BMAD au runtime :</b> les skills sont copiés dans Git et arrivent avec le clone de la session cloud.</p>
+<span class="pg">05 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>La session cloud ne voit que ce qui est dans Git : ni fichiers locaux, ni variables d'environnement du poste.</p></details></div>
+
+<!-- SLIDE 6 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:6"><section id="loop">
+<p class="eyebrow">LA BOUCLE AUTONOME · ÉVÉNEMENT ISSUES.LABELED</p>
+<h2>De l'Issue GitHub à la production, sans poste local</h2>
+<p class="lead">Le label <span class="mono">claude-ready</span> déclenche toute la chaîne dans le cloud.</p>
+<div class="flow">
+<div class="step"><p class="step-ph">1</p><p class="step-name">Issue GitHub</p><p class="body">L'humain décrit le besoin et pose <span class="mono">claude-ready</span>.</p><div class="spacer"></div><p class="pill pill-d">Zéro code local</p></div><x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step step-hi"><p class="step-ph">2</p><p class="step-name">Routine</p><p class="body">Session cloud neuve. L'Issue passe en <span class="mono">claude-in-progress</span>.</p><div class="spacer"></div><p class="pill pill-v">Abonnement Claude</p></div><x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">3</p><p class="step-name">4 Phases BMAD</p><p class="body">PM/PO → Architect → Dev → Code Review sur branche <span class="mono">feat/</span>.</p><div class="spacer"></div><p class="pill pill-d">Skills v7.2.1</p></div><x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">4</p><p class="step-name">Tests &amp; QA</p><p class="body"><span class="mono">ruff</span>, <span class="mono">pytest</span> et <span class="mono">pulseboard build</span>.</p><div class="spacer"></div><p class="pill pill-v">QA GATE: PASS</p></div><x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">5</p><p class="step-name">Pull Request</p><p class="body"><span class="mono">Closes #N</span>, label <span class="mono">claude-pr-opened</span>.</p><div class="spacer"></div><p class="pill pill-d">main protégée</p></div><x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step step-f"><p class="step-ph-inv">6</p><p class="step-name-inv">Merge &amp; Live</p><p class="step-body-inv">CI verte, merge humain, déploiement approuvé.</p><div class="spacer"></div><p class="pill pill-b">Humain décideur</p></div>
+</div>
+<p class="note"><b>Garde-fous :</b> 1 Issue par run · Une Issue touchant <span class="mono">.github/</span>, <span class="mono">.claude/</span> ou les secrets, ou trop floue, passe en <span class="mono">claude-blocked</span>.</p>
+<span class="pg">06 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Insister sur l'étape 6 : le prompt interdit à l'agent de merger. Un label posé par la routine peut lancer une seconde session, qui constate que l'Issue est prise et s'arrête.</p></details></div>
+
+<!-- SLIDE 7 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:7"><section id="bmad-gates">
+<p class="eyebrow">BMAD-METHOD V7.2.1 · TRAÇABILITÉ &amp; GOUVERNANCE</p>
+<h2>Quatre personas, quatre Quality Gates écrits dans Git</h2>
+<div class="rail"><p class="rail-g">1 · PM / PO</p><p class="rail-g">2 · Architect</p><p class="rail-g">3 · Dev</p><p class="rail-g">4 · Code Review</p><p class="rail-h">5 · Merge Humain</p></div>
+<div class="rail-sub"><p class="rail-l">Gate Spec</p><p class="rail-l">Gate Design</p><p class="rail-l">Gate Code + Tests</p><p class="rail-l">QA GATE: PASS</p><p class="rail-l-h">CI + Approbation</p></div>
+<div class="gcards">
+<div class="gcard"><p class="gcard-k">JOHN &amp; SOFIA</p><h3>Spécifier</h3><p class="body">User Story, critères AC1..ACn, story inscrite dans <span class="mono">sprint-status.yaml</span>.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-agent-pm</span> / <span class="mono">po</span></p></div>
+<div class="gcard"><p class="gcard-k">WINSTON</p><h3>Concevoir</h3><p class="body">Fichiers impactés, décisions, cas limites et risques.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-agent-architect</span></p></div>
+<div class="gcard"><p class="gcard-k">AMELIA</p><h3>Implémenter</h3><p class="body">Python + Jinja2, chaque AC relié à un test <span class="mono">pytest</span>.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-agent-dev</span> / <span class="mono">build-auto</span></p></div>
+<div class="gcard"><p class="gcard-k">ADVERSARIAL QA</p><h3>Auditer</h3><p class="body">Revue critique du diff, <span class="mono">ruff</span> + <span class="mono">pytest</span> + build, verdict.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-code-review</span></p></div>
+<div class="gcard-h"><p class="gcard-k-h">GOUVERNANCE</p><h3>Livrer</h3><p class="body">4 Gates dans la PR, check <span class="mono">test-and-build</span> exigé avant merge.</p><div class="spacer"></div><p class="card-by">Ruleset <span class="mono">protect-main</span></p></div>
+</div>
+<span class="pg">07 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>La story Markdown, le sprint-status et la PR gardent la trace de chaque rôle. Honnêteté : au premier run réel, l'agent a suivi les 4 phases du prompt et a fait la revue lui-même, sans sous-agent ; la story le dit.</p></details></div>
+
+<!-- SLIDE 8 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:8"><section id="hitl">
+<p class="eyebrow">HUMAN IN THE LOOP · QUI DÉCIDE QUOI</p>
+<h2>L'agent propose, le mainteneur décide</h2>
+<table class="vf"><tr><th style="width:20%">Point de contrôle</th><th style="width:38%">Geste humain</th><th class="hl" style="width:42%">Ce qui l'impose</th></tr><tr><td>1 · Lancer</td><td>Poser <span class="mono">claude-ready</span></td><td class="hl">GitHub : seuls les collaborateurs étiquettent</td></tr><tr><td>2 · Clarifier</td><td>Répondre quand l'agent pose <span class="mono">claude-blocked</span></td><td class="hl">Règle du prompt</td></tr><tr><td>3 · Merger</td><td>Relire la PR, puis <b>Merge</b></td><td class="hl">PR + CI exigées par GitHub ; interdiction de merger dans le prompt</td></tr><tr><td>4 · Publier</td><td><b>Approuver</b> le déploiement</td><td class="hl">Environnement <span class="mono">github-pages</span> : relecteur requis</td></tr></table>
+<div class="gate"><p class="gate-tag">LIMITE ASSUMÉE</p><p class="gate-text">L'agent agit avec <b>l'identité du mainteneur</b> : GitHub ne peut pas les distinguer. Pour un verrou strict, faire relire par un <b>second compte</b>.</p></div><span class="pg">08 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ne pas survendre : les points 2 et 3 reposent en partie sur le prompt. La validation du déploiement est un clic explicite sur GitHub.</p></details></div>
+
+<!-- SLIDE 9 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:9"><section id="setup">
+<p class="eyebrow">MISE EN PLACE · PRÉREQUIS OPÉRATIONNELS</p>
+<h2>GitHub et la routine : presque tout se configure depuis Claude Code</h2>
+<div class="two-col">
+<div class="col-panel "><span class="panel-badge badge-gh">CÔTÉ GITHUB · AUTOMATISÉ (API REST)</span><h3>Dépôt &amp; gouvernance</h3><ul class="chk-list"><li>Dépôt public <span class="mono">tonyriyanto/pulseboard-claude-bmad-demo</span></li><li><b>GitHub Pages</b> en mode <span class="mono">GitHub Actions</span></li><li>6 labels : <span class="mono">claude-ready</span>, <span class="mono">claude-in-progress</span>, <span class="mono">claude-pr-opened</span>, <span class="mono">claude-blocked</span>, <span class="mono">bmad-story</span>, <span class="mono">demo</span></li><li>Ruleset <span class="mono">protect-main</span> : PR obligatoire + check <span class="mono">test-and-build</span>, sans contournement</li></ul></div>
+<x-shape kind="arrow-right" class="ef-arrow"></x-shape>
+<div class="col-panel cloud"><span class="panel-badge badge-cc">CÔTÉ CLAUDE CODE</span><h3>App GitHub &amp; routine</h3><ul class="chk-list"><li><b>Manuel :</b> installer la <b>Claude GitHub App</b> sur le dépôt</li><li>Routine <span class="mono">PulseBoard BMAD Worker</span>, sans cron, environnement Default, aucun connecteur</li><li>Déclencheur <span class="mono">issues.labeled</span>, filtre <span class="mono">claude-ready</span></li><li>Prompt : <span class="mono">CLAUDE_SPEC.md</span> §4</li></ul></div>
+</div>
+<div class="gate"><p class="gate-tag">POURQUOI MANUEL ?</p><p class="gate-text">Installer une GitHub App accorde des droits sur un dépôt : GitHub exige une validation humaine dans le navigateur.</p></div><span class="pg">09 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>La routine a été créée par Claude Code lui-même ; seule l'installation de l'App a demandé un clic humain. Sans elle, le déclencheur est refusé avec github_app_not_installed.</p></details></div>
+
+<!-- SLIDE 10 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:10"><section id="demo-plan">
+<p class="eyebrow">CONDUCTEUR DE DÉMONSTRATION · 15 À 20 MINUTES</p>
+<h2>Cinq actes pour prouver la boucle en direct</h2>
+<table class="vf"><tr><th style="width:16%">Acte</th><th style="width:22%">Moment clé</th><th style="width:42%">Ce que l'on montre à l'écran</th><th class="hl" style="width:20%">Preuve visible</th></tr><tr><td>Acte 1 · 3 min</td><td>Socle &amp; BMAD</td><td>Site live, <span class="mono">docs/prd.md</span>, <span class="mono">sprint-status.yaml</span>, <span class="mono">.claude/skills/</span>.</td><td class="hl">Méthode versionnée</td></tr><tr><td>Acte 2 · 3 min</td><td>Routine</td><td>claude.ai/code/routines : déclencheur, prompt, historique des runs.</td><td class="hl">Autonomie sur événement</td></tr><tr><td>Acte 3 · 2 min</td><td>Demande GitHub</td><td>Issue créée en direct, puis label <span class="mono">claude-ready</span>.</td><td class="hl">Pilotage GitHub</td></tr><tr><td>Acte 4 · 5 min</td><td>Cycle BMAD</td><td>Ouvrir la session du run : story, conception, code, QA.</td><td class="hl">Trace + pytest</td></tr><tr><td>Acte 5 · 3 min</td><td>Merge &amp; Live</td><td>4 Gates sur la PR, <b>Merge</b>, <b>Approve</b> du déploiement, rafraîchir.</td><td class="hl">Effet live</td></tr></table>
+<div class="gate"><p class="gate-tag">DÉJÀ VALIDÉ</p><p class="gate-text">Premier run réel : <b>Issue #1 → PR #2</b> (<span class="mono">STORY-002</span>, score <b>88/100</b>, 12 tests) en environ une minute. CI verte après correctif, merge, puis <b>88/100 en ligne</b> sur GitHub Pages.</p></div><span class="pg">10 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Au premier essai la CI ne s'est pas déclenchée ; réactiver Actions sur le dépôt puis pousser un commit l'a débloquée.</p></details></div>
+
+<!-- SLIDE 11 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:11"><section id="takeaways" class="dark">
+<p class="eyebrow">SYNTHÈSE · CE QU'IL FAUT RETENIR</p>
+<h2>Cinq raisons d'essayer Claude Code × BMAD × GitHub</h2>
+<div class="tk">
+<div class="tk-row"><p class="tk-n">1</p><div class="tk-text"><p class="tk-h">Sessions cloud sur l'abonnement Claude</p><p class="tk-b">Aucune VM à opérer, aucune clé API à stocker.</p></div></div>
+<div class="tk-row"><p class="tk-n">2</p><div class="tk-text"><p class="tk-h">Déclenchement par événement, poste éteint</p><p class="tk-b">Le label <span class="mono">claude-ready</span> suffit ; rien ne tourne quand le backlog est vide.</p></div></div>
+<div class="tk-row"><p class="tk-n">3</p><div class="tk-text"><p class="tk-h">Ingénierie BMAD-METHOD traçable</p><p class="tk-b">4 personas, stories versionnées, <span class="mono">sprint-status.yaml</span> et verdict QA écrit.</p></div></div>
+<div class="tk-row"><p class="tk-n">4</p><div class="tk-text"><p class="tk-h">Gouvernance GitHub</p><p class="tk-b">Branche dédiée, <span class="mono">main</span> protégée, CI exigée et merge humain.</p></div></div>
+<div class="tk-row"><p class="tk-n">5</p><div class="tk-text"><p class="tk-h">Démonstration simple et transposable</p><p class="tk-b">Le même schéma s'applique à des microservices, des correctifs ou des suites de tests.</p></div></div>
+</div>
+<span class="pg">11 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Conclure sur les cas d'usage d'équipe, toujours sous contrôle Pull Request + CI. Rappeler que les routines sont en research preview.</p></details></div>
+
+<script>(function(){var N='http://www.w3.org/2000/svg';
+document.querySelectorAll('x-connector').forEach(function(c){
+var s=getComputedStyle(c),w=parseFloat(s.borderTopWidth)||3,st=s.borderTopStyle,col=s.color,
+a=['x1','y1','x2','y2'].map(function(k){return c.getAttribute(k)}),abs=a.every(function(v){return v!==null}),
+W,H,p,h=c.getAttribute('head')||'end',hs=h==='both'||h==='start',he=h==='both'||h==='end';
+if(c.hasAttribute('head-start'))hs=c.getAttribute('head-start')!=='none';
+if(c.hasAttribute('head-end'))he=c.getAttribute('head-end')!=='none';
+c.style.border='0';
+if(abs){a=a.map(Number);W=1920;H=1080;
+c.style.cssText+=';position:absolute;left:0;top:0;width:1920px;height:1080px;margin:0;padding:0;pointer-events:none';
+var r=c.getAttribute('route'),x1=a[0],y1=a[1],x2=a[2],y2=a[3],m=(x1+x2)/2;
+p=r==='hv'?[[x1,y1],[x2,y1],[x2,y2]]:r==='vh'?[[x1,y1],[x1,y2],[x2,y2]]:r==='elbow'?[[x1,y1],[m,y1],[m,y2],[x2,y2]]:[[x1,y1],[x2,y2]];}
+else{var vert=c.offsetWidth<=w&&c.offsetHeight>w;W=Math.max(c.offsetWidth,w*5);H=Math.max(c.offsetHeight,w*5);
+c.style.width=W+'px';c.style.height=H+'px';c.style.flex='none';
+p=vert?[[W/2,0],[W/2,H]]:[[0,H/2],[W,H/2]];}
+var v=document.createElementNS(N,'svg');v.setAttribute('width',W);v.setAttribute('height',H);v.style.display='block';v.style.overflow='visible';
+function el(t,o){var e=document.createElementNS(N,t);for(var k in o)e.setAttribute(k,o[k]);v.appendChild(e)}
+var q=p.map(function(x){return x.slice()});
+function head(i,j){var T=p[i],F=p[j],d=Math.hypot(T[0]-F[0],T[1]-F[1]);if(!d)return;
+var ux=(T[0]-F[0])/d,uy=(T[1]-F[1])/d,L=Math.max(w*3.5,10),bx=T[0]-ux*L,by=T[1]-uy*L;
+q[i]=[T[0]-ux*L*.8,T[1]-uy*L*.8];
+el('polygon',{points:T+' '+(bx-uy*L*.55)+','+(by+ux*L*.55)+' '+(bx+uy*L*.55)+','+(by-ux*L*.55),fill:col})}
+if(he)head(p.length-1,p.length-2);if(hs)head(0,1);
+el('polyline',{points:q.join(' '),fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':st==='dashed'?w*3+' '+w*2:st==='dotted'?w+' '+w:'none'});
+c.appendChild(v)})})();(function(){function f(){var w=Math.min(document.documentElement.clientWidth-32,1920),k=w/1920;document.querySelectorAll('.sld-frame').forEach(function(e){e.style.width=w+'px';e.style.height=1080*k+'px';e.firstElementChild.style.transform='scale('+k+')'})}addEventListener('resize',f);f()})();</script></body></html>
