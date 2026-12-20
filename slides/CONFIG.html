@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; script-src 'sha256-36AKUC+aIgZFq/hpzwGHzzlm1NhUo6IRTFyWPHQenwQ='"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PulseBoard — Guide pas à pas : installer et tester (Claude Code × BMAD × GitHub)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap"><style>
+:where(*){margin:0;padding:0;box-sizing:border-box}
+body{background:#3a3f47;font-family:Arial,sans-serif;padding:16px}
+body>h1.doc{color:#fff;font:600 20px/1.4 Arial,sans-serif;margin:0 auto 16px;max-width:1920px}
+.sld-wrap{margin:0 auto 20px;max-width:1920px}
+.sld-frame{overflow:hidden;margin:0 auto;background:#fff}
+.sld-stage{width:1920px;height:1080px;transform-origin:0 0;counter-reset:page var(--n)}
+.sld-stage>section{width:1920px;height:1080px;position:relative;overflow:hidden}
+details.notes{color:#e8ebf0;font:14px/1.5 Arial,sans-serif;margin:6px auto 0;max-width:1200px}
+x-shape{display:inline-block;flex:none}
+x-shape[kind=arrow-right]{clip-path:polygon(0 30%,55% 30%,55% 0,100% 50%,55% 100%,55% 70%,0 70%)}
+x-shape[kind=arrow-down]{clip-path:polygon(30% 0,70% 0,70% 55%,100% 55%,50% 100%,0 55%,30% 55%)}
+x-shape[kind=arrow-left]{clip-path:polygon(100% 30%,45% 30%,45% 0,0 50%,45% 100%,45% 70%,100% 70%)}
+x-shape[kind=arrow-up]{clip-path:polygon(30% 100%,70% 100%,70% 45%,100% 45%,50% 0,0 45%,30% 45%)}
+x-shape[kind=ellipse]{border-radius:50%}
+:where(x-connector){display:inline-block;border:0 solid;border-width:3px;width:64px;height:0;color:#14213D}
+x-icon{display:inline-block}
+x-icon svg{width:100%;height:100%;display:block}
+@media print{body{background:#fff;padding:0}details.notes{display:none}.sld-wrap{break-after:page;margin:0}}
+</style><style>section { box-sizing:border-box; padding:104px 128px; background:#F7F5F0; color:#14213D; font-family:'Inter', Arial, sans-serif; font-size:28px; display:flex; flex-direction:column; }
+section.dark { background:#14213D; color:#F7F5F0; }
+section.cover { justify-content:center; padding:128px; }
+
+.eyebrow { font-size:23px; font-weight:600; letter-spacing:3px; color:#B4531A; }
+.dark .eyebrow { color:#F2A65A; }
+h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:82px; font-weight:700; line-height:1.06; margin-top:24px; }
+h2 { font-family:'Space Grotesk', Arial, sans-serif; font-size:52px; font-weight:700; line-height:1.1; margin-top:12px; }
+h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:29px; font-weight:700; line-height:1.15; }
+.lead { font-size:29px; line-height:1.35; color:#4A5568; margin-top:18px; }
+.dark .lead { color:#C9D3E3; }
+.lead-s { font-size:23px; line-height:1.35; color:#4A5568; }
+.body { font-size:22px; line-height:1.35; color:#4A5568; }
+.note { font-size:22px; line-height:1.35; color:#4A5568; margin-top:22px; }
+.mono { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.88em; background:#E9E5DC; color:#14213D; padding:2px 8px; border-radius:6px; }
+.dark .mono { background:rgba(255,255,255,0.12); color:#F2A65A; }
+.gate .mono { background:rgba(255,255,255,0.14); color:#F2A65A; }
+
+/* cover */
+.cover-row { display:flex; flex-direction:row; align-items:center; gap:88px; }
+.cover-text { flex:1; display:flex; flex-direction:column; }
+.cover-num { display:flex; flex-direction:column; align-items:flex-start; width:450px; border-left:4px solid rgba(242,166,90,0.45); padding-left:48px; }
+.big-kpi { font-family:'Space Grotesk', Arial, sans-serif; font-size:164px; font-weight:700; line-height:1; color:#F2A65A; letter-spacing:-0.03em; }
+.big-kpi-label { font-size:29px; line-height:1.45; color:#C9D3E3; margin-top:18px; }
+.cover-pills { display:flex; flex-direction:row; flex-wrap:wrap; gap:14px; margin-top:38px; }
+.cover-pill { font-size:21px; font-weight:600; background:rgba(242,166,90,0.14); color:#F2A65A; border:2px solid rgba(242,166,90,0.45); padding:8px 20px; border-radius:999px; }
+
+/* cards & gate */
+.cards { display:flex; flex-direction:row; gap:24px; margin-top:34px; flex:1; }
+.card { flex:1; background:#FFFDF8; border-top:8px solid #2A6F97; border-radius:6px; padding:26px 24px 22px; display:flex; flex-direction:column; gap:14px; }
+.card.accent { border-top-color:#B4531A; }
+.card.navy { border-top-color:#14213D; }
+.card.violet { border-top-color:#6B4C9A; }
+.card.muted { border-top-color:#8A93A3; }
+.card-num { font-family:'Space Grotesk', Arial, sans-serif; font-size:50px; font-weight:700; line-height:1; color:#2A6F97; }
+.card.accent .card-num { color:#B4531A; }
+.card.navy .card-num { color:#14213D; }
+.card.violet .card-num { color:#6B4C9A; }
+.card.muted .card-num { color:#64748B; }
+.card-q { font-size:22px; line-height:1.38; color:#4A5568; }
+.card-by { font-size:21px; line-height:1.3; color:#14213D; border-top:2px solid #E3DED3; padding-top:14px; }
+.spacer { flex:1; }
+
+.gate { display:flex; flex-direction:row; align-items:center; gap:24px; background:#14213D; border-radius:12px; padding:22px 32px; margin-top:26px; }
+.gate-tag { font-size:21px; font-weight:700; letter-spacing:2px; background:#F2A65A; color:#14213D; padding:8px 18px; border-radius:8px; white-space:nowrap; }
+.gate-text { font-size:24px; line-height:1.35; color:#F7F5F0; flex:1; }
+
+/* 2-column setup panels */
+.two-col { display:grid; grid-template-columns:1fr 56px 1fr; align-items:stretch; margin-top:32px; flex:1; }
+.col-panel { background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:28px 30px; display:flex; flex-direction:column; gap:16px; }
+.col-panel.cloud { border-color:#B4531A; background:#FFF9F3; }
+.col-panel.blue { border-color:#2A6F97; background:#F4F9FC; }
+.panel-badge { font-size:19px; font-weight:700; letter-spacing:1.5px; padding:6px 14px; border-radius:8px; align-self:flex-start; }
+.badge-gh { background:#DCE8F0; color:#1D4E6B; }
+.badge-cc { background:#F8E0CC; color:#7A3510; }
+.badge-dark { background:#14213D; color:#F2A65A; }
+.chk-list { list-style:none; display:flex; flex-direction:column; gap:13px; margin-top:4px; }
+.chk-list li { font-size:22px; line-height:1.35; color:#14213D; padding-left:30px; position:relative; }
+.chk-list li::before { content:"✓"; position:absolute; left:0; font-weight:700; color:#2A6F97; }
+.col-panel.cloud .chk-list li::before { content:"→"; color:#B4531A; }
+.or-badge { align-self:center; justify-self:center; font-family:'Space Grotesk', Arial, sans-serif; font-size:22px; font-weight:700; color:#4A5568; background:#E3DED3; padding:10px 12px; border-radius:999px; }
+.ef-arrow { width:40px; height:20px; align-self:center; justify-self:center; background:#14213D; }
+
+/* code blocks */
+.code-box { background:#14213D; color:#E2E8F0; border-radius:14px; padding:24px 28px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:20px; line-height:1.5; white-space:pre; overflow:hidden; margin-top:20px; border-left:8px solid #F2A65A; }
+.code-box.compact { font-size:19px; padding:20px 24px; margin-top:8px; }
+.code-c { color:#94A3B8; }
+.code-k { color:#F2A65A; font-weight:700; }
+.code-s { color:#86EFAC; }
+
+/* horizontal flow */
+.flow { display:flex; flex-direction:row; align-items:stretch; gap:18px; margin-top:36px; flex:1; }
+.step { flex:1; background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:24px 22px; display:flex; flex-direction:column; gap:14px; }
+.step-hi { border-color:#B4531A; background:#FFF8F1; }
+.step-f { background:#14213D; }
+.step-ph { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; line-height:1; color:#2A6F97; }
+.step-hi .step-ph { color:#B4531A; }
+.step-ph-inv { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; line-height:1; color:#F2A65A; }
+.step-name { font-family:'Space Grotesk', Arial, sans-serif; font-size:26px; font-weight:700; color:#14213D; }
+.step-name-inv { font-family:'Space Grotesk', Arial, sans-serif; font-size:26px; font-weight:700; color:#F7F5F0; }
+.step-body-inv { font-size:22px; line-height:1.35; color:#C9D3E3; }
+.arrow { width:38px; height:20px; align-self:center; background:#14213D; flex-shrink:0; }
+.pill { font-size:20px; font-weight:700; line-height:1.25; padding:10px 14px; border-radius:10px; text-align:center; }
+.pill-v { background:#F8E0CC; color:#7A3510; }
+.pill-d { background:#DCE8F0; color:#1D4E6B; }
+.pill-b { background:#F2A65A; color:#14213D; }
+
+/* tables */
+.vf { width:100%; border-collapse:separate; border-spacing:0 8px; margin-top:26px; font-size:22px; color:#14213D; font-family:'Inter', Arial, sans-serif; }
+.vf th { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; text-align:left; padding:14px 18px; background:#E3DED3; color:#14213D; }
+.vf th:first-child { border-radius:10px 0 0 10px; }
+.vf th:last-child { border-radius:0 10px 10px 0; }
+.vf th.hl { background:#14213D; color:#F2A65A; }
+.vf td { padding:15px 18px; background:#FFFDF8; vertical-align:top; line-height:1.35; border-top:1px solid #E3DED3; border-bottom:1px solid #E3DED3; }
+.vf td:first-child { font-weight:700; color:#14213D; border-left:1px solid #E3DED3; border-radius:10px 0 0 10px; }
+.vf td:last-child { border-right:1px solid #E3DED3; border-radius:0 10px 10px 0; }
+.vf td.hl { background:#F8E0CC; color:#14213D; font-weight:600; border-color:#E8BE9A; }
+
+/* label pills */
+.lbl-row { display:flex; flex-direction:row; flex-wrap:wrap; gap:8px; margin-top:6px; }
+.lbl { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:17px; font-weight:700; color:#fff; padding:4px 10px; border-radius:999px; }
+
+/* takeaways */
+.tk { display:flex; flex-direction:column; gap:20px; margin-top:30px; }
+.tk-row { display:flex; flex-direction:row; gap:28px; align-items:flex-start; }
+.tk-n { font-family:'Space Grotesk', Arial, sans-serif; font-size:48px; font-weight:700; line-height:1; color:#F2A65A; width:56px; flex-shrink:0; }
+.tk-text { display:flex; flex-direction:column; gap:4px; flex:1; }
+.tk-h { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:700; color:#F7F5F0; }
+.tk-b { font-size:23px; line-height:1.35; color:#C9D3E3; }
+
+/* page number */
+.pg { position:absolute; right:56px; bottom:36px; font-family:'Space Grotesk', Arial, sans-serif; font-size:20px; font-weight:600; color:#8A93A3; }
+.dark .pg { color:rgba(201,211,227,0.55); }
+</style></head><body><h1 class="doc">PulseBoard — Guide pas à pas : installer et tester (Claude Code × BMAD × GitHub)</h1>
+
+<!-- SLIDE 1 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:1"><section id="cover" class="dark cover">
+<div class="cover-row"><div class="cover-text"><p class="eyebrow">GUIDE PRATIQUE PAS À PAS · REPRODUIRE LA DÉMO CHEZ SOI</p><h1>Tester Claude Code × BMAD depuis le dépôt public</h1><p class="lead">Des <b>prérequis</b> à la <b>première Pull Request autonome</b>, en exécutant l'agent dans une <b>routine Claude Code</b> sur votre abonnement.</p><div class="cover-pills"><span class="cover-pill">github.com/tonyriyanto/pulseboard-claude-bmad-demo</span><span class="cover-pill">5 étapes guidées</span><span class="cover-pill">Session cloud Claude</span></div></div><div class="cover-num"><p class="big-kpi">15 min</p><p class="big-kpi-label">de mise en route<br>0 serveur · 0 clé API<br>(durée indicative)</p></div></div>
+<span class="pg">01 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Manuel autonome pour reproduire la démonstration à partir du dépôt public.</p></details></div>
+
+<!-- SLIDE 2 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:2"><section id="prereqs">
+<p class="eyebrow">ÉTAPE 0 · PRÉREQUIS AVANT DE DÉMARRER</p>
+<h2>Ce dont vous avez besoin</h2>
+<div class="cards">
+<div class="card accent"><p class="card-num">01</p><h3>Abonnement Claude</h3><p class="card-q">Un plan avec <b>Claude Code sur le web</b> : Pro, Max, Team ou Enterprise.</p><div class="spacer"></div><p class="card-by"><b>Obligatoire</b> · pas de clé API</p></div>
+<div class="card "><p class="card-num">02</p><h3>Compte GitHub</h3><p class="card-q">Un compte gratuit suffit : fork <b>public</b> et <b>GitHub Pages</b>.</p><div class="spacer"></div><p class="card-by"><b>Obligatoire</b> · droits admin sur le fork</p></div>
+<div class="card navy"><p class="card-num">03</p><h3>Navigateur web</h3><p class="card-q">Accès à <b>github.com</b> et <b>claude.ai/code</b>.</p><div class="spacer"></div><p class="card-by"><b>Obligatoire</b> · App GitHub + routine</p></div>
+<div class="card muted"><p class="card-num">04</p><h3>Poste local</h3><p class="card-q"><span class="mono">gh</span>, <span class="mono">git</span>, Python 3.11+ ou <span class="mono">uv</span> pour lancer les tests.</p><div class="spacer"></div><p class="card-by"><b>Optionnel</b></p></div>
+</div>
+<div class="gate"><p class="gate-tag">BON À SAVOIR</p><p class="gate-text">Les routines sont en <b>research preview</b> : écrans et limites peuvent changer. En Team ou Enterprise, un Owner peut devoir autoriser la connexion GitHub.</p></div><span class="pg">02 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Le prérequis n°1 est l'accès à Claude Code sur le web.</p></details></div>
+
+<!-- SLIDE 3 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:3"><section id="step1-fork">
+<p class="eyebrow">ÉTAPE 1 / 5 · RÉCUPÉRER LE DÉPÔT PUBLIC</p>
+<h2>Forker PulseBoard sur votre compte GitHub</h2>
+<div class="two-col">
+<div class="col-panel "><span class="panel-badge badge-gh">OPTION A · NAVIGATEUR</span><h3>Fork sur github.com</h3><ul class="chk-list"><li>Ouvrir <b>github.com/tonyriyanto/pulseboard-claude-bmad-demo</b></li><li><b>Fork</b> puis <b>Create fork</b></li><li>Garder le fork <b>public</b> (Pages gratuit)</li><li>Onglet <b>Actions</b> : activer les workflows du fork</li></ul></div>
+<span class="or-badge">OU</span>
+<div class="col-panel blue"><span class="panel-badge badge-dark">OPTION B · TERMINAL</span><h3>Fork, clone &amp; vérification</h3><div class="code-box compact"><span class="code-k">gh</span> auth login
+<span class="code-k">gh</span> repo fork tonyriyanto/pulseboard-claude-bmad-demo --clone
+<span class="code-k">cd</span> pulseboard-claude-bmad-demo
+
+<span class="code-c"># Python 3.11 requis : uv le fournit</span>
+<span class="code-k">uv</span> venv -p 3.11 .venv
+<span class="code-k">source</span> .venv/bin/activate
+<span class="code-k">uv</span> pip install -e <span class="code-s">".[dev]"</span>
+pytest -v &amp;&amp; python -m pulseboard build</div></div>
+</div>
+<div class="gate"><p class="gate-tag">PRÊT À L'EMPLOI</p><p class="gate-text">Le fork contient le code, les tests, <span class="mono">CLAUDE.md</span>, les skills <b>BMAD v7.2.1</b> et les workflows.</p></div><span class="pg">03 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Sous Windows, activer le venv avec .venv\Scripts\activate. Un fork peut déjà contenir des stories livrées.</p></details></div>
+
+<!-- SLIDE 4 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:4"><section id="step2-github-ui">
+<p class="eyebrow">ÉTAPE 2 / 5 · PARAMÉTRAGE GITHUB (INTERFACE WEB)</p>
+<h2>Trois réglages sur votre fork</h2>
+<div class="cards">
+<div class="card "><p class="card-num">A</p><h3>GitHub Pages</h3><p class="card-q"><b>Settings → Pages</b><br>Source : <b>GitHub Actions</b>.<br><br>Puis <b>Run workflow</b> dans Actions.<br><br><b>Environments → github-pages</b> : vous en <b>Required reviewer</b>.</p><div class="spacer"></div><p class="card-by">URL : <span class="mono">&lt;user&gt;.github.io/pulseboard-claude-bmad-demo/</span></p></div>
+<div class="card navy"><p class="card-num">B</p><h3>Labels</h3><p class="card-q"><b>Issues → Labels → New label</b><br>Créer les 6 labels :</p><div class="lbl-row"><span class="lbl" style="background:#0E8A16">claude-ready</span><span class="lbl" style="background:#8A6D00">claude-in-progress</span><span class="lbl" style="background:#1D76DB">claude-pr-opened</span><span class="lbl" style="background:#B60205">claude-blocked</span><span class="lbl" style="background:#5319E7">bmad-story</span><span class="lbl" style="background:#4A6A8A">demo</span></div><p class="card-q"></p><div class="spacer"></div><p class="card-by">Déclencheur : <span class="mono">claude-ready</span></p></div>
+<div class="card violet"><p class="card-num">C</p><h3>Protection de main</h3><p class="card-q"><b>Settings → Rules → Rulesets</b><br>Cible : branche par défaut<br>• Require a pull request<br>• Require status check <span class="mono">test-and-build</span><br>• 0 approbation si vous êtes seul<br>• Bypass list vide</p><div class="spacer"></div><p class="card-by">Aucun push direct</p></div>
+</div>
+<div class="gate"><p class="gate-tag">CHECKPOINT</p><p class="gate-text">Votre URL GitHub Pages affiche <b>PulseBoard</b> (4 KPI et les stories BMAD) avant de passer à l'étape 3.</p></div><span class="pg">04 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Sur un fork neuf, GitHub désactive les Actions par défaut : les activer dans l'onglet Actions.</p></details></div>
+
+<!-- SLIDE 5 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:5"><section id="step2-script">
+<p class="eyebrow">ÉTAPE 2 · RACCOURCI AUTOMATISÉ (OPTIONNEL)</p>
+<h2>La même configuration avec <span class="mono">gh api</span></h2>
+<p class="lead">Remplacez <span class="mono">&lt;USER&gt;</span>. Fonctionne aussi avec un <span class="mono">gh</span> ancien, sans <span class="mono">gh label</span>.</p>
+<div class="code-box"><span class="code-k">R</span>=<span class="code-s">"repos/&lt;USER&gt;/pulseboard-claude-bmad-demo"</span>
+
+<span class="code-c"># 1. Labels</span>
+<span class="code-k">for</span> l <span class="code-k">in</span> claude-ready:0E8A16 claude-in-progress:FBCA04 claude-pr-opened:1D76DB \
+         claude-blocked:B60205 bmad-story:5319E7 demo:C5DEF5; <span class="code-k">do</span>
+  gh api $R/labels -f name=<span class="code-s">"${l%:*}"</span> -f color=<span class="code-s">"${l#*:}"</span>
+<span class="code-k">done</span>
+
+<span class="code-c"># 2. Pages en mode GitHub Actions + premier déploiement</span>
+gh api -X POST $R/pages -f build_type=workflow
+gh api -X POST $R/actions/workflows/pages.yml/dispatches -f ref=main
+
+<span class="code-c"># 3. Ruleset protect-main : JSON complet dans CLAUDE_DEPLOY.md §3.3</span>
+gh api -X POST $R/rulesets --input ruleset.json   <span class="code-c"># JSON du §3.3</span></div>
+<p class="note">Vous pouvez aussi demander à Claude Code : « configure Pages, les labels et le ruleset selon <span class="mono">CLAUDE_SPEC.md</span> §2 ».</p>
+<span class="pg">05 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Bloc Bash. Procédure détaillée et JSON du ruleset : CLAUDE_DEPLOY.md.</p></details></div>
+
+<!-- SLIDE 6 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:6"><section id="step3-app">
+<p class="eyebrow">ÉTAPE 3 / 5 · CLAUDE GITHUB APP (ACTION MANUELLE)</p>
+<h2>Autoriser Claude sur votre fork</h2>
+<p class="lead">Obligatoire pour le déclencheur GitHub : c'est l'App qui transmet les événements.</p>
+<div class="flow">
+<div class="step step-hi"><p class="step-ph">1</p><p class="step-name">Ouvrir</p><p class="body"><b>github.com/apps/claude</b> avec le compte propriétaire du fork.</p><div class="spacer"></div><p class="pill pill-v">Bon compte</p></div><x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">2</p><p class="step-name">Installer</p><p class="body"><b>Install</b> ou <b>Configure</b>.</p><div class="spacer"></div><p class="pill pill-d">GitHub App</p></div><x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">3</p><p class="step-name">Limiter</p><p class="body"><b>Only select repositories</b> → votre fork.</p><div class="spacer"></div><p class="pill pill-v">Moindre privilège</p></div><x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step step-f"><p class="step-ph-inv">4</p><p class="step-name-inv">Vérifier</p><p class="step-body-inv">Ouvrir <b>claude.ai/code</b> : le fork est sélectionnable.</p><div class="spacer"></div><p class="pill pill-b">Dépôt relié</p></div>
+</div>
+<div class="gate"><p class="gate-tag">ATTENTION</p><p class="gate-text"><span class="mono">/web-setup</span> donne l'accès pour cloner, mais n'installe pas l'App et n'active pas les événements.</p></div><span class="pg">06 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Sans l'App, la création du déclencheur échoue avec l'erreur github_app_not_installed.</p></details></div>
+
+<!-- SLIDE 7 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:7"><section id="step4-routine">
+<p class="eyebrow">ÉTAPE 4 / 5 · ROUTINE CLAUDE CODE</p>
+<h2>Créer le worker BMAD et faire un essai à vide</h2>
+<div class="two-col">
+<div class="col-panel cloud"><span class="panel-badge badge-cc">CLAUDE.AI/CODE/ROUTINES</span><h3>Créer la routine</h3><ul class="chk-list"><li><b>New</b> · Nom : <span class="mono">PulseBoard BMAD Worker</span></li><li>Dépôt : votre fork · Environnement : <b>Default</b></li><li>Déclencheur : <b>GitHub event</b> → Issue, <span class="mono">labeled</span> (filtrer sur <span class="mono">claude-ready</span> si proposé)</li><li>Prompt : le bloc de <span class="mono">CLAUDE_SPEC.md</span> §4, en entier</li><li>Advanced settings → Connectors : tout retirer</li></ul></div>
+<x-shape kind="arrow-right" class="ef-arrow"></x-shape>
+<div class="col-panel "><span class="panel-badge badge-gh">VALIDATION AVANT PREMIÈRE ISSUE</span><h3>Essai à vide</h3><ul class="chk-list"><li>Sans Issue prête, cliquer sur <b>Run now</b></li><li>Ouvrir la session du run</li><li>Attendu : <i>« BMAD Orchestrator — Aucune Issue claude-ready en attente. »</i></li><li>0 branche, 0 commit</li><li>La routine est prête pour un vrai test</li></ul></div>
+</div>
+<div class="gate"><p class="gate-tag">ALTERNATIVE</p><p class="gate-text">Depuis Claude Code, <span class="mono">/schedule</span> peut créer la routine et son déclencheur, avec le filtre de label.</p></div><span class="pg">07 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Le filtre par label sur les Issues est proposé par l'API même si la documentation ne le décrit que pour les Pull Requests.</p></details></div>
+
+<!-- SLIDE 8 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:8"><section id="step5-test">
+<p class="eyebrow">ÉTAPE 5 / 5 · TEST COMPLET DE BOUT EN BOUT</p>
+<h2>Déclencher votre première évolution depuis GitHub</h2>
+<table class="vf"><tr><th style="width:17%">Étape</th><th style="width:41%">Action</th><th class="hl" style="width:42%">Ce que vous observez</th></tr><tr><td>1 · AVANT</td><td>Ouvrir votre URL GitHub Pages.</td><td class="hl">La fonctionnalité demandée est absente.</td></tr><tr><td>2 · Issue</td><td><b>New issue</b> (template <i>BMAD Story</i>), décrire le besoin, puis poser <span class="mono">claude-ready</span>.</td><td class="hl">Label vert, aucune ligne codée en local.</td></tr><tr><td>3 · Run</td><td>Le label démarre la routine. Sinon, <b>Run now</b>.</td><td class="hl"><span class="mono">claude-in-progress</span>, puis les 4 phases dans la session.</td></tr><tr><td>4 · PR</td><td>Ouvrir la PR (<span class="mono">feat/issue-…</span>).</td><td class="hl"><span class="mono">claude-pr-opened</span>, 4 Gates, CI <span class="mono">test-and-build</span> verte.</td></tr><tr><td>5 · Merge</td><td><b>Merge</b>, puis <i>Actions</i> → <b>Approve</b> le déploiement.</td><td class="hl">Nouveauté en ligne + story en bas de page.</td></tr></table>
+<div class="gate"><p class="gate-tag">CI ABSENTE ?</p><p class="gate-text">Sans check <span class="mono">test-and-build</span>, le merge reste bloqué : ouvrir l'onglet <b>Actions</b> et vérifier que les workflows sont activés.</p></div><span class="pg">08 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Sans le label claude-ready, la routine filtrée ignore l'Issue : on peut garder des brouillons.</p></details></div>
+
+<!-- SLIDE 9 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:9"><section id="troubleshooting">
+<p class="eyebrow">DÉPANNAGE RAPIDE · PIÈGES RENCONTRÉS</p>
+<h2>Quatre réflexes si quelque chose bloque</h2>
+<div class="cards">
+<div class="card accent"><p class="card-num">01</p><h3>App non installée</h3><p class="card-q">Erreur <span class="mono">github_app_not_installed</span> à la création du déclencheur.</p><div class="spacer"></div><p class="card-by">Installer via <b>github.com/apps/claude</b></p></div>
+<div class="card "><p class="card-num">02</p><h3>CI qui ne démarre pas</h3><p class="card-q">Vécu : push et PR sans aucun run, alors que <b>Run workflow</b> fonctionnait. Cause non identifiée.</p><div class="spacer"></div><p class="card-by">Désactiver puis réactiver <b>Actions</b>, puis pousser</p></div>
+<div class="card navy"><p class="card-num">03</p><h3>Deux sessions</h3><p class="card-q">Les labels posés par la routine peuvent la relancer. La seconde voit <span class="mono">claude-in-progress</span> et s'arrête.</p><div class="spacer"></div><p class="card-by">Normal, mais consomme du quota</p></div>
+<div class="card violet"><p class="card-num">04</p><h3>gh ou Python anciens</h3><p class="card-q">Pas de <span class="mono">gh label</span> : passer par <span class="mono">gh api</span>. Python 3.10 : <span class="mono">uv venv -p 3.11</span>.</p><div class="spacer"></div><p class="card-by">En cloud : <span class="mono">gh api</span> (pas <span class="mono">gh pr</span>)</p></div>
+</div>
+<div class="gate"><p class="gate-tag">COMMANDES UTILES</p><p class="gate-text"><span class="mono">gh run list</span> (CI / Pages) · <span class="mono">gh api repos/&lt;USER&gt;/pulseboard-claude-bmad-demo/issues</span> (file) · claude.ai/code/routines (runs)</p></div><span class="pg">09 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ces situations ont été rencontrées pendant la mise au point.</p></details></div>
+
+<!-- SLIDE 10 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:10"><section id="checklist" class="dark">
+<p class="eyebrow">CHECKLIST DE VALIDATION · PRÊT À DÉMONTRER</p>
+<h2>Six coches vertes avant la démo</h2>
+<div class="tk">
+<div class="tk-row"><p class="tk-n">1</p><div class="tk-text"><p class="tk-h">Fork public et site GitHub Pages accessible</p><p class="tk-b">Le tableau de bord initial s'affiche.</p></div></div>
+<div class="tk-row"><p class="tk-n">2</p><div class="tk-text"><p class="tk-h">Labels et ruleset configurés</p><p class="tk-b">6 labels ; <span class="mono">main</span> exige une PR et <span class="mono">test-and-build</span>.</p></div></div>
+<div class="tk-row"><p class="tk-n">3</p><div class="tk-text"><p class="tk-h">Claude GitHub App installée sur le fork</p><p class="tk-b">Limitée à ce seul dépôt.</p></div></div>
+<div class="tk-row"><p class="tk-n">4</p><div class="tk-text"><p class="tk-h">Routine active et essai à vide réussi</p><p class="tk-b">Déclencheur GitHub en place, sortie propre sans Issue.</p></div></div>
+<div class="tk-row"><p class="tk-n">5</p><div class="tk-text"><p class="tk-h">Première Issue transformée en PR verte</p><p class="tk-b">Trace des 4 personas, sprint-status à jour, CI verte.</p></div></div>
+<div class="tk-row"><p class="tk-n">6</p><div class="tk-text"><p class="tk-h">Merge visible sur GitHub Pages</p><p class="tk-b">La fonctionnalité et sa story apparaissent.</p></div></div>
+</div>
+<span class="pg">10 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Avec ces 6 coches, la démo est reproductible ; dérouler slides/DEMO.html.</p></details></div>
+
+<script>(function(){var N='http://www.w3.org/2000/svg';
+document.querySelectorAll('x-connector').forEach(function(c){
+var s=getComputedStyle(c),w=parseFloat(s.borderTopWidth)||3,st=s.borderTopStyle,col=s.color,
+a=['x1','y1','x2','y2'].map(function(k){return c.getAttribute(k)}),abs=a.every(function(v){return v!==null}),
+W,H,p,h=c.getAttribute('head')||'end',hs=h==='both'||h==='start',he=h==='both'||h==='end';
+if(c.hasAttribute('head-start'))hs=c.getAttribute('head-start')!=='none';
+if(c.hasAttribute('head-end'))he=c.getAttribute('head-end')!=='none';
+c.style.border='0';
+if(abs){a=a.map(Number);W=1920;H=1080;
+c.style.cssText+=';position:absolute;left:0;top:0;width:1920px;height:1080px;margin:0;padding:0;pointer-events:none';
+var r=c.getAttribute('route'),x1=a[0],y1=a[1],x2=a[2],y2=a[3],m=(x1+x2)/2;
+p=r==='hv'?[[x1,y1],[x2,y1],[x2,y2]]:r==='vh'?[[x1,y1],[x1,y2],[x2,y2]]:r==='elbow'?[[x1,y1],[m,y1],[m,y2],[x2,y2]]:[[x1,y1],[x2,y2]];}
+else{var vert=c.offsetWidth<=w&&c.offsetHeight>w;W=Math.max(c.offsetWidth,w*5);H=Math.max(c.offsetHeight,w*5);
+c.style.width=W+'px';c.style.height=H+'px';c.style.flex='none';
+p=vert?[[W/2,0],[W/2,H]]:[[0,H/2],[W,H/2]];}
+var v=document.createElementNS(N,'svg');v.setAttribute('width',W);v.setAttribute('height',H);v.style.display='block';v.style.overflow='visible';
+function el(t,o){var e=document.createElementNS(N,t);for(var k in o)e.setAttribute(k,o[k]);v.appendChild(e)}
+var q=p.map(function(x){return x.slice()});
+function head(i,j){var T=p[i],F=p[j],d=Math.hypot(T[0]-F[0],T[1]-F[1]);if(!d)return;
+var ux=(T[0]-F[0])/d,uy=(T[1]-F[1])/d,L=Math.max(w*3.5,10),bx=T[0]-ux*L,by=T[1]-uy*L;
+q[i]=[T[0]-ux*L*.8,T[1]-uy*L*.8];
+el('polygon',{points:T+' '+(bx-uy*L*.55)+','+(by+ux*L*.55)+' '+(bx+uy*L*.55)+','+(by-ux*L*.55),fill:col})}
+if(he)head(p.length-1,p.length-2);if(hs)head(0,1);
+el('polyline',{points:q.join(' '),fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':st==='dashed'?w*3+' '+w*2:st==='dotted'?w+' '+w:'none'});
+c.appendChild(v)})})();(function(){function f(){var w=Math.min(document.documentElement.clientWidth-32,1920),k=w/1920;document.querySelectorAll('.sld-frame').forEach(function(e){e.style.width=w+'px';e.style.height=1080*k+'px';e.firstElementChild.style.transform='scale('+k+')'})}addEventListener('resize',f);f()})();</script></body></html>
